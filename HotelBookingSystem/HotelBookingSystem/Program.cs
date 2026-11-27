@@ -10,6 +10,7 @@
             var notificationManager = new NotificationManager();
             notificationManager.AddNotification(new EmailNotification());
             notificationManager.AddNotification(new SMSNotification());
+            notificationManager.AddNotification(new PushNotification());
 
             // Инициализация менеджера отеля
             var hotelManager = new HotelManager(notificationManager);
@@ -35,19 +36,23 @@
 
             try
             {
-                // Создание номеров разных типов
-                var standardRoom = new StandardRoom("101");
-                var deluxeRoom = new DeluxeRoom("201");
-                var suiteRoom = new Suite("301");
+                // Создание номеров разных типов через RoomFactory (Factory pattern)
+                var factory = new RoomFactory();
+                var standardRoom = factory.CreateRoom(RoomType.Standard, "101");
+                var deluxeRoom = factory.CreateRoom(RoomType.Deluxe, "201");
+                var suiteRoom = factory.CreateRoom(RoomType.Suite, "301");
+                var familyRoom = factory.CreateRoom(RoomType.Family, "401");
 
                 Console.WriteLine($"Создан номер: {standardRoom.GetDescription()}");
                 Console.WriteLine($"Создан номер: {deluxeRoom.GetDescription()}");
                 Console.WriteLine($"Создан номер: {suiteRoom.GetDescription()}");
+                Console.WriteLine($"Создан номер: {familyRoom.GetDescription()}");
 
                 // Добавление номеров в отель
                 hotelManager.AddRoom(standardRoom);
                 hotelManager.AddRoom(deluxeRoom);
                 hotelManager.AddRoom(suiteRoom);
+                hotelManager.AddRoom(familyRoom);
 
                 Console.WriteLine("✅ Базовые операции с номерами выполнены успешно");
             }
@@ -75,14 +80,10 @@
                 Console.WriteLine($"Период: {days} ночей");
                 Console.WriteLine($"Заезд: {checkInDate:dd.MM.yyyy}");
 
-                // TODO: Раскомментировать после реализации стратегий
-                /*
                 Console.WriteLine($"Обычный тариф: {regularStrategy.CalculatePrice(basePrice, days, checkInDate)} руб.");
+                Console.WriteLine($"Обычный тариф (7 ночей, скидка 10%): {regularStrategy.CalculatePrice(basePrice, 7, checkInDate)} руб.");
                 Console.WriteLine($"Выходной тариф: {weekendStrategy.CalculatePrice(basePrice, days, checkInDate)} руб.");
                 Console.WriteLine($"Сезонный тариф: {seasonalStrategy.CalculatePrice(basePrice, days, checkInDate)} руб.");
-                */
-
-                Console.WriteLine("⚠️  Реализуйте методы CalculatePrice в стратегиях");
             }
             catch (Exception ex)
             {
@@ -123,10 +124,12 @@
                 var availableRooms = hotelManager.FindAvailableRooms();
                 Console.WriteLine($"Найдено доступных номеров: {availableRooms.Count}");
 
+                // Поиск по критериям (вместимость >= 3, цена <= 6000)
+                var familySuitable = hotelManager.FindAvailableRooms(3, 6000m);
+                Console.WriteLine($"Найдено номеров для компании от 3 чел. до 6000 руб.: {familySuitable.Count}");
+
                 if (availableRooms.Count > 0)
                 {
-                    // TODO: Раскомментировать после реализации бронирования
-                    /*
                     var booking = hotelManager.CreateBooking(
                         availableRooms[0].RoomNumber,
                         "Иван Петров",
@@ -142,9 +145,9 @@
 
                     // Подтверждение бронирования
                     booking.Confirm();
-                    */
 
-                    Console.WriteLine("⚠️  Реализуйте систему бронирования");
+                    // Отмена бронирования
+                    booking.Cancel();
                 }
             }
             catch (Exception ex)
@@ -159,8 +162,6 @@
 
             try
             {
-                // TODO: Раскомментировать после реализации статистики
-                /*
                 hotelManager.ShowHotelStatus();
 
                 var statistics = hotelManager.GetRoomStatistics();
@@ -169,9 +170,6 @@
                 {
                     Console.WriteLine($"  {stat.Key}: {stat.Value} номеров");
                 }
-                */
-
-                Console.WriteLine("⚠️  Реализуйте методы статистики в HotelManager");
             }
             catch (Exception ex)
             {

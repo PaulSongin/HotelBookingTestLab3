@@ -12,3 +12,17 @@ C:\Users\OfficialVano\source\repos\HotelBookingSystem\HotelBookingSystem\obj\Deb
 C:\Users\OfficialVano\source\repos\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.pdb
 C:\Users\OfficialVano\source\repos\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.genruntimeconfig.cache
 C:\Users\OfficialVano\source\repos\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\ref\HotelBookingSystem.dll
+d:\HotelBookingSystem\HotelBookingSystem\bin\Debug\net9.0\HotelBookingSystem.exe
+d:\HotelBookingSystem\HotelBookingSystem\bin\Debug\net9.0\HotelBookingSystem.deps.json
+d:\HotelBookingSystem\HotelBookingSystem\bin\Debug\net9.0\HotelBookingSystem.runtimeconfig.json
+d:\HotelBookingSystem\HotelBookingSystem\bin\Debug\net9.0\HotelBookingSystem.dll
+d:\HotelBookingSystem\HotelBookingSystem\bin\Debug\net9.0\HotelBookingSystem.pdb
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.GeneratedMSBuildEditorConfig.editorconfig
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.AssemblyInfoInputs.cache
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.AssemblyInfo.cs
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.csproj.CoreCompileInputs.cache
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.dll
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\refint\HotelBookingSystem.dll
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.pdb
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\HotelBookingSystem.genruntimeconfig.cache
+d:\HotelBookingSystem\HotelBookingSystem\obj\Debug\net9.0\ref\HotelBookingSystem.dll

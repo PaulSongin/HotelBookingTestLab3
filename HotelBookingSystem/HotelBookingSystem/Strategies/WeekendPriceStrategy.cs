@@ -10,8 +10,17 @@ namespace HotelsManager
     {
         public decimal CalculatePrice(decimal basePrice, int days, DateTime checkInDate)
         {
-            // TODO: Реализовать расчет с учетом надбавки за выходные
-            throw new NotImplementedException();
+            if (days <= 0)
+                throw new ArgumentException("Количество дней должно быть больше нуля.", nameof(days));
+
+            decimal total = 0m;
+            for (int i = 0; i < days; i++)
+            {
+                var currentDay = checkInDate.AddDays(i).DayOfWeek;
+                bool isWeekend = currentDay == DayOfWeek.Saturday || currentDay == DayOfWeek.Sunday;
+                total += isWeekend ? basePrice * 1.20m : basePrice;
+            }
+            return total;
         }
     }
 }

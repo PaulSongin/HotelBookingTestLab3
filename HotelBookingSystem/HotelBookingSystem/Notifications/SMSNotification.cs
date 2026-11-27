@@ -13,7 +13,7 @@ namespace HotelsManager
         public bool Send(string message, string recipient)
         {
             // TODO: Реализовать логику отправки SMS
-            Console.WriteLine($"📱 SMS для {recipient}: {message}");
+            Console.WriteLine($" SMS для {recipient}: {message}");
             return true;
         }
     }

@@ -8,7 +8,7 @@ namespace HotelsManager
 {
     public abstract class RoomBase : IRoom
     {
-        public string RoomNumber { get; protected set; }
+        public string RoomNumber { get; protected set; } = string.Empty;
         public abstract RoomType Type { get; }
         public abstract decimal BasePrice { get; }
         public abstract int Capacity { get; }
@@ -16,10 +16,12 @@ namespace HotelsManager
 
         public abstract string GetDescription();
 
-        // TODO: Реализовать метод расчета стоимости
         public virtual decimal CalculateTotalPrice(int days)
         {
-            throw new NotImplementedException();
+            if (days <= 0)
+                throw new ArgumentException("Количество дней должно быть больше нуля.", nameof(days));
+
+            return BasePrice * days;
         }
     }
 }

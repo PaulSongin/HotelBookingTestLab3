@@ -8,15 +8,36 @@ namespace HotelsManager
 {
     public class RoomFactory
     {
-        // TODO: Реализовать методы создания разных типов номеров
         public IRoom CreateStandardRoom(string roomNumber)
         {
-            throw new NotImplementedException();
+            return new StandardRoom(roomNumber);
         }
 
         public IRoom CreateDeluxeRoom(string roomNumber)
         {
-            throw new NotImplementedException();
+            return new DeluxeRoom(roomNumber);
+        }
+
+        public IRoom CreateSuite(string roomNumber)
+        {
+            return new Suite(roomNumber);
+        }
+
+        public IRoom CreateFamilyRoom(string roomNumber)
+        {
+            return new FamilyRoom(roomNumber);
+        }
+
+        public IRoom CreateRoom(RoomType type, string roomNumber)
+        {
+            return type switch
+            {
+                RoomType.Standard => CreateStandardRoom(roomNumber),
+                RoomType.Deluxe => CreateDeluxeRoom(roomNumber),
+                RoomType.Suite => CreateSuite(roomNumber),
+                RoomType.Family => CreateFamilyRoom(roomNumber),
+                _ => throw new ArgumentOutOfRangeException(nameof(type), $"Неизвестный тип номера: {type}")
+            };
         }
     }
 }

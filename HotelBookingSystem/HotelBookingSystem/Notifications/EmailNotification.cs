@@ -13,7 +13,7 @@ namespace HotelsManager
         public bool Send(string message, string recipient)
         {
             // TODO: Реализовать логику отправки email
-            Console.WriteLine($"📧 Email для {recipient}: {message}");
+            Console.WriteLine($"Email для {recipient}: {message}");
             return true;
         }
     }
